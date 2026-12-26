@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+<rect width="960" height="440" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#18283a">
+<text x="40" y="35" font-size="21" font-weight="bold">Dry Bean classifier: macro-F1 under missing measurements</text>
+<text x="40" y="57" font-size="12">Fixed held-out split, random missingness averaged across three seeds; shape block is deterministic.</text>
+<path d="M100 320.0 H900" stroke="#d8e0e9" />
+<text x="89" y="324.0" text-anchor="end" font-size="12">0.5</text>
+<path d="M100 274.0 H900" stroke="#d8e0e9" />
+<text x="89" y="278.0" text-anchor="end" font-size="12">0.6</text>
+<path d="M100 228.0 H900" stroke="#d8e0e9" />
+<text x="89" y="232.0" text-anchor="end" font-size="12">0.7</text>
+<path d="M100 182.0 H900" stroke="#d8e0e9" />
+<text x="89" y="186.0" text-anchor="end" font-size="12">0.8</text>
+<path d="M100 136.0 H900" stroke="#d8e0e9" />
+<text x="89" y="140.0" text-anchor="end" font-size="12">0.9</text>
+<path d="M100 90.0 H900" stroke="#d8e0e9" />
+<text x="89" y="94.0" text-anchor="end" font-size="12">1.0</text>
+<polyline points="140,121.4 320,141.8 500,195.2 680,261.1 860,290.6" stroke="#6d7786" fill="none" stroke-width="3"/>
+<circle cx="140" cy="121.4" r="5" fill="#6d7786"/>
+<circle cx="320" cy="141.8" r="5" fill="#6d7786"/>
+<circle cx="500" cy="195.2" r="5" fill="#6d7786"/>
+<circle cx="680" cy="261.1" r="5" fill="#6d7786"/>
+<circle cx="860" cy="290.6" r="5" fill="#6d7786"/>
+<rect x="225" y="386" width="20" height="4" fill="#6d7786"/><text x="252" y="394" font-size="14">Logistic</text>
+<polyline points="140,117.6 320,138.9 500,193.1 680,258.4 860,270.1" stroke="#0080a0" fill="none" stroke-width="3"/>
+<circle cx="140" cy="117.6" r="5" fill="#0080a0"/>
+<circle cx="320" cy="138.9" r="5" fill="#0080a0"/>
+<circle cx="500" cy="193.1" r="5" fill="#0080a0"/>
+<circle cx="680" cy="258.4" r="5" fill="#0080a0"/>
+<circle cx="860" cy="270.1" r="5" fill="#0080a0"/>
+<rect x="435" y="386" width="20" height="4" fill="#0080a0"/><text x="462" y="394" font-size="14">Clean MLP</text>
+<polyline points="140,119.6 320,122.3 500,128.8 680,139.1 860,121.1" stroke="#2962b9" fill="none" stroke-width="3"/>
+<circle cx="140" cy="119.6" r="5" fill="#2962b9"/>
+<circle cx="320" cy="122.3" r="5" fill="#2962b9"/>
+<circle cx="500" cy="128.8" r="5" fill="#2962b9"/>
+<circle cx="680" cy="139.1" r="5" fill="#2962b9"/>
+<circle cx="860" cy="121.1" r="5" fill="#2962b9"/>
+<rect x="645" y="386" width="20" height="4" fill="#2962b9"/><text x="672" y="394" font-size="14">Masked MLP</text>
+<text x="140" y="342" text-anchor="middle" font-size="13">Clean</text>
+<text x="320" y="342" text-anchor="middle" font-size="13">10% missing</text>
+<text x="500" y="342" text-anchor="middle" font-size="13">30% missing</text>
+<text x="680" y="342" text-anchor="middle" font-size="13">50% missing</text>
+<text x="860" y="342" text-anchor="middle" font-size="13">Shape block</text>
+<text x="28" y="185" transform="rotate(-90 28 185)" font-size="13" text-anchor="middle">Macro F1</text>
+<text x="40" y="423" font-size="11">Y-axis displayed from 0.5 to 1.0 for comparison. Educational benchmark, not production validation.</text>
+</g></svg>

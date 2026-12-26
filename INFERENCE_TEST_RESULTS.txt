@@ -1,0 +1,19 @@
+test_augmentation_contract (test_model.ModelTests.test_augmentation_contract) ... ok
+test_duplicate_exclusion (test_model.ModelTests.test_duplicate_exclusion) ... ok
+test_export_safe_probabilities_and_labels (test_model.ModelTests.test_export_safe_probabilities_and_labels) ... ok
+test_invalid_features (test_model.ModelTests.test_invalid_features) ... ok
+test_preprocess_missing_mask_and_standardization (test_model.ModelTests.test_preprocess_missing_mask_and_standardization) ... ok
+test_saved_results_parity_and_split (test_model.ModelTests.test_saved_results_parity_and_split) ... ok
+test_all_missing_rejected_in_batch_with_row_index (test_inference_contract.InferenceContractTests.test_all_missing_rejected_in_batch_with_row_index) ... ok
+test_artifact_shape_schema_and_numerics (test_inference_contract.InferenceContractTests.test_artifact_shape_schema_and_numerics) ... ok
+test_cli_actual_entrypoint (test_inference_contract.InferenceContractTests.test_cli_actual_entrypoint) ... ok
+test_finite_input_out_of_numerical_range_is_clean_error (test_inference_contract.InferenceContractTests.test_finite_input_out_of_numerical_range_is_clean_error) ... ok
+test_null_nan_and_numeric_ndarray_are_equivalent (test_inference_contract.InferenceContractTests.test_null_nan_and_numeric_ndarray_are_equivalent) ... ok
+test_prediction_reads_model_once (test_inference_contract.InferenceContractTests.test_prediction_reads_model_once) ... ok
+test_strings_bools_and_complex_are_not_measurements (test_inference_contract.InferenceContractTests.test_strings_bools_and_complex_are_not_measurements) ... ok
+test_synthetic_forward_parity (test_inference_contract.InferenceContractTests.test_synthetic_forward_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.762s
+
+OK

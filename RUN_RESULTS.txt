@@ -1,0 +1,33 @@
+fit complete logistic {'iterations': 76, 'warnings': []}
+fit complete clean_mlp {'iterations': 90, 'warnings': ["Stochastic Optimizer: Maximum iterations (90) reached and the optimization hasn't converged yet."]}
+fit complete masked_mlp {'iterations': 90, 'warnings': ["Stochastic Optimizer: Maximum iterations (90) reached and the optimization hasn't converged yet."]}
+{
+  "deduplication": {
+    "original_rows": 13611,
+    "retained_rows": 13543,
+    "duplicate_feature_groups": 68,
+    "conflict_groups": 0,
+    "excluded_conflicting_rows": 0
+  },
+  "train_rows": 9480,
+  "validation_rows": 2031,
+  "test_rows": 2032,
+  "validation_selection": {
+    "logistic": 0.760051390220452,
+    "clean_mlp": 0.7765239954189116,
+    "masked_mlp": 0.9227764910636542
+  },
+  "selected_model": "masked_mlp",
+  "max_validation_probability_parity_error": 0.0,
+  "weight_parameters": 4423,
+  "npz_bytes": 36598,
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  }
+}
+logistic {'clean': (0.9203, 0.9318), 'missing10': (0.876, 0.8874), 'missing30': (0.7523, 0.7712), 'missing50': (0.6009, 0.628), 'shape_block': (0.5512, 0.564)}
+clean_mlp {'clean': (0.9277, 0.9399), 'missing10': (0.8852, 0.8936), 'missing30': (0.7612, 0.7758), 'missing50': (0.6101, 0.6338), 'shape_block': (0.6093, 0.6085)}
+masked_mlp {'clean': (0.9242, 0.9357), 'missing10': (0.9178, 0.9297), 'missing30': (0.9034, 0.9157), 'missing50': (0.8837, 0.8932), 'shape_block': (0.9213, 0.9325)}

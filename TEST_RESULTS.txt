@@ -1,0 +1,11 @@
+test_augmentation_contract (test_model.ModelTests.test_augmentation_contract) ... ok
+test_duplicate_exclusion (test_model.ModelTests.test_duplicate_exclusion) ... ok
+test_export_safe_probabilities_and_labels (test_model.ModelTests.test_export_safe_probabilities_and_labels) ... ok
+test_invalid_features (test_model.ModelTests.test_invalid_features) ... ok
+test_preprocess_missing_mask_and_standardization (test_model.ModelTests.test_preprocess_missing_mask_and_standardization) ... ok
+test_saved_results_parity_and_split (test_model.ModelTests.test_saved_results_parity_and_split) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.014s
+
+OK
