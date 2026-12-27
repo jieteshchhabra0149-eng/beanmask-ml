@@ -35,15 +35,24 @@ Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and scikit-learn 1.8.0 tested.
 ```bash
 python -m pip install -r requirements.txt
 python train.py --output-dir runs/replication-01
-python -W error -m unittest -v test_model.py test_inference_contract.py
+python -W error -m unittest -v test_model.py test_inference_contract.py test_named_features.py
 python inference.py example_synthetic_input.json
 ```
 
 Training requires a fresh output directory (the bundled metrics and checkpoint are never overwritten). Use a new run name for each repetition. Run the included synthetic inference and offline unit tests first; the training command is only for reproducing the fixed protocol, not tuning the held-out split. The training script downloads only the official dataset archive, checks SHA-256, reads its ARFF file, and fits locally on CPU. The data are not included in this ZIP. The example JSON is a **synthetic input generated from training means** with the four shape factors unavailable, not a real labeled example and not a performance demonstration.
 
-Local inference uses only NumPy plus the bundled `model.npz`; no pickle, network, or executable model code from outside the package. Features can be specified as a length-16 JSON list or a batch of lists; use JSON `null` (Python/NumPy NaN) to denote unavailable measurements. Values must be numerical and in the original source feature units and ordering. Output is a probability vector in alphabetical class order and predicted class. By default the CLI and prediction API reject all-missing rows (including within batches), text, booleans, infinities, and incompatible model artifacts. Python/NumPy NaN or JSON null denotes missingness; nonstandard JSON NaN is rejected. This is an input-availability check, not a confidence-based abstention or a full physical validity check. Numerically finite but physically impossible or wrong-unit measurements can still yield meaningless guesses. The benchmark retains an explicitly opted-in all-missing preprocessing path to preserve its original frozen measurement protocol.
+Local inference uses only NumPy plus the bundled `model.npz`; no pickle, network, or executable model code from outside the package. Features can be specified as a length-16 JSON list, a batch of lists, a named JSON object (recommended), or a batch of named objects. Use JSON `null` (Python/NumPy NaN) to denote unavailable measurements. Named objects must contain each of the 16 exact feature keys once; explicit `null` marks unavailable measurements, while omitted or unknown keys and duplicate JSON keys are errors. Key order is irrelevant. Never mix named and positional rows in a batch. The API also accepts Python mappings. Positional lists remain supported, but their order cannot be verified automatically. Values must be numerical and in the original source feature units and ordering. Output is a probability vector in alphabetical class order and predicted class. By default the CLI and prediction API reject all-missing rows (including within batches), text, booleans, infinities, and incompatible model artifacts. Python/NumPy NaN or JSON null denotes missingness; nonstandard JSON NaN is rejected. This is an input-availability check, not a confidence-based abstention or a full physical validity check. Numerically finite but physically impossible or wrong-unit measurements can still yield meaningless guesses. The benchmark retains an explicitly opted-in all-missing preprocessing path to preserve its original frozen measurement protocol.
 
 **Feature order** (exact source spelling): Area, Perimeter, MajorAxisLength, MinorAxisLength, AspectRation, Eccentricity, ConvexArea, EquivDiameter, Extent, Solidity, roundness, Compactness, ShapeFactor1–4.
+
+To convert the bundled synthetic example into named form, without modifying the example file:
+
+```bash
+python -c 'import json; from inference import FEATURES; print(json.dumps(dict(zip(FEATURES, json.load(open("example_synthetic_input.json"))))))' > named_input.json
+python inference.py named_input.json
+```
+
+The name-based input guard checks structure, not units or physical validity; remember the exact source spelling `AspectRation`.
 
 **Label order:** BARBUNYA, BOMBAY, CALI, DERMASON, HOROZ, SEKER, SIRA.
 
