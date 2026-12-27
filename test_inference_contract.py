@@ -117,7 +117,10 @@ class InferenceContractTests(unittest.TestCase):
         original = json.loads((ROOT/"EXAMPLE_OUTPUT.json").read_text())
         good = cli((ROOT/"example_synthetic_input.json").read_text())
         self.assertEqual(good.returncode,0,good.stderr)
-        np.testing.assert_array_equal(json.loads(good.stdout)["probabilities"], original["probabilities"])
+        # Frozen JSON came from a different runtime: hosted CI observed only
+        # 2.22e-16 absolute / 1.74e-15 relative variation from FP arithmetic.
+        np.testing.assert_allclose(json.loads(good.stdout)["probabilities"],
+                                   original["probabilities"], rtol=5e-15, atol=5e-16)
         self.assertEqual(json.loads(good.stdout)["classes"], original["classes"])
         for x,msg in [(json.dumps([True]*16),"real numbers"),
                       (json.dumps([None]*16),"prediction unavailable"),

@@ -66,7 +66,16 @@ class NamedFeaturesTests(unittest.TestCase):
             named = dict(zip(FEATURES, example))
             good = run(json.dumps(dict(reversed(list(named.items())))))
             self.assertEqual(good.returncode, 0, good.stderr)
-            self.assertEqual(json.loads(good.stdout), json.loads((ROOT / "EXAMPLE_OUTPUT.json").read_text()))
+            positional = run(json.dumps(example))
+            self.assertEqual(positional.returncode, 0, positional.stderr)
+            # Same-runtime paths are identical, but the frozen file can vary by
+            # a few floating-point rounding units across BLAS/runtime builds.
+            self.assertEqual(json.loads(good.stdout), json.loads(positional.stdout))
+            actual = json.loads(good.stdout)
+            frozen = json.loads((ROOT / "EXAMPLE_OUTPUT.json").read_text())
+            self.assertEqual(actual["classes"], frozen["classes"])
+            np.testing.assert_allclose(actual["probabilities"], frozen["probabilities"],
+                                       rtol=5e-15, atol=5e-16)
             duplicate = json.dumps(named)[:-1] + ', "Area": 123}'
             bad = run(duplicate)
             self.assertEqual(bad.returncode, 2)

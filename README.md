@@ -54,6 +54,8 @@ python inference.py named_input.json
 
 The name-based input guard checks structure, not units or physical validity; remember the exact source spelling `AspectRation`.
 
+Frozen example output remains byte-for-byte unchanged. Cross-runtime probability comparisons use `rtol=5e-15, atol=5e-16` (hosted CI previously observed maximum absolute error `2.22e-16` and maximum relative error `1.74e-15`). Labels and same-runtime named/positional predictions must still match exactly. The tight numerical tolerance allows only floating-point rounding differences; it does not revise benchmark results.
+
 **Label order:** BARBUNYA, BOMBAY, CALI, DERMASON, HOROZ, SEKER, SIRA.
 
 ## Source and data license
