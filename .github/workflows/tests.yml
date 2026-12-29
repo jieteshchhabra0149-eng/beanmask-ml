@@ -12,6 +12,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -W error -m unittest -v test_model test_inference_contract
+      - run: python -W error -m unittest -v test_model test_inference_contract test_named_features
       - run: python inference.py example_synthetic_input.json
       - run: "! python train.py --output-dir ."

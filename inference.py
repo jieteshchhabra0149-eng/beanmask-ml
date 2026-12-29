@@ -1,5 +1,6 @@
 """Offline inference using precomputed UCI Dry Bean measurements (16 features)."""
 from pathlib import Path
+from collections.abc import Mapping
 from numbers import Real
 from zipfile import BadZipFile
 import numpy as np
@@ -14,7 +15,24 @@ FEATURES = (
 CLASSES = ("BARBUNYA", "BOMBAY", "CALI", "DERMASON", "HOROZ", "SEKER", "SIRA")
 
 
+def _named_row(record, index):
+    """Require all canonical keys; use explicit null/NaN to mark missing values."""
+    missing = [name for name in FEATURES if name not in record]
+    unknown = sorted(repr(name) for name in record if name not in FEATURES)
+    if missing or unknown:
+        raise ValueError(f"Invalid named feature schema at row {index}; missing keys: {missing}; unknown keys: {unknown}")
+    return [record[name] for name in FEATURES]
+
+
 def _as_features(features):
+    # Named inputs prevent accidental feature-order errors in tabular integrations.
+    # Positional arrays remain supported for benchmark and backwards compatibility.
+    if isinstance(features, Mapping):
+        features = [_named_row(features, 0)]
+    elif isinstance(features, (list, tuple)) and any(isinstance(row, Mapping) for row in features):
+        if not all(isinstance(row, Mapping) for row in features):
+            raise ValueError("Named and positional rows cannot be mixed")
+        features = [_named_row(row, i) for i, row in enumerate(features)]
     # Preserve Python element types; NumPy's default mixed-list coercion can
     # silently turn booleans into integers or numbers into strings.
     raw = np.asarray(features) if isinstance(features, np.ndarray) else np.asarray(features, dtype=object)
@@ -123,10 +141,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("input", type=Path)
     a = p.parse_args()
+    def unique_object(pairs):
+        record = {}
+        for name, value in pairs:
+            if name in record:
+                raise ValueError(f"Duplicate JSON key {name!r}")
+            record[name] = value
+        return record
     def invalid_constant(name):
         raise ValueError(f"Nonstandard JSON constant {name}; use null for missing")
     try:
-        x = json.loads(a.input.read_text(), parse_constant=invalid_constant)
+        x = json.loads(a.input.read_text(), parse_constant=invalid_constant, object_pairs_hook=unique_object)
         labels, probabilities = _predict_snapshot(x, DEFAULT_MODEL)
     except (ValueError, OSError) as exc:
         p.error(str(exc))
